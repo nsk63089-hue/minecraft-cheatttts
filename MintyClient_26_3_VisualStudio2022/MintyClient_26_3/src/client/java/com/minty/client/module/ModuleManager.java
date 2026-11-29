@@ -11,7 +11,7 @@ public final class ModuleManager {
     }
 
     public static void registerDefaults() {
-        MODULES.putIfAbsent("entity_visuals", false);
+        MODULES.putIfAbsent("aim_assist", false);
         MODULES.putIfAbsent("diamond_visuals", false);
         ConfigManager.loadInto(MODULES);
     }
