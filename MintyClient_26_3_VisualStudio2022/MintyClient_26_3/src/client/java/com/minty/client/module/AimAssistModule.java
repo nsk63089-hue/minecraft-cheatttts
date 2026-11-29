@@ -1,28 +1,30 @@
 package com.minty.client.module;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public final class AimAssistModule {
-    private static final double MAX_DISTANCE_SQR = 36.0;
-    private static final double MAX_ANGLE = 32.0;
-    private static final float TURN_SPEED = 0.42f;
+    private static final double MAX_DISTANCE_SQR = 10000.0;
+    private static final float TURN_SPEED = 1.0f;
 
     private AimAssistModule() {
     }
 
     public static void tick(Minecraft client) {
-        if (!ModuleManager.isEnabled("head_lock") || client.player == null || client.level == null) {
+        Player local = client.player;
+        if (!ModuleManager.isEnabled("aim_assist") || local == null || client.level == null
+                || !client.options.keyUse.isDown()) {
             return;
         }
 
-        Player local = client.player;
         Player target = client.level.players().stream()
                 .filter(player -> player != local && player.isAlive() && !player.isSpectator())
                 .filter(player -> local.distanceToSqr(player) <= MAX_DISTANCE_SQR)
-                .filter(player -> angleTo(local, player) <= MAX_ANGLE)
-                .min((a, b) -> Double.compare(angleTo(local, a), angleTo(local, b)))
+                .filter(local::hasLineOfSight)
+                .min((first, second) -> Double.compare(
+                        local.distanceToSqr(first), local.distanceToSqr(second)))
                 .orElse(null);
 
         if (target == null) {
@@ -39,21 +41,8 @@ public final class AimAssistModule {
         float targetYaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
         float targetPitch = (float) -Math.toDegrees(Math.atan2(dy, horizontal));
 
-        local.setYRot(local.getYRot() + wrapDegrees(targetYaw - local.getYRot()) * TURN_SPEED);
+        local.setYRot(local.getYRot() + Mth.wrapDegrees(targetYaw - local.getYRot()) * TURN_SPEED);
         local.setXRot(local.getXRot() + (targetPitch - local.getXRot()) * TURN_SPEED);
-    }
-
-    private static double angleTo(Player source, Player target) {
-        Vec3 delta = target.getEyePosition().subtract(source.getEyePosition()).normalize();
-        Vec3 look = source.getLookAngle();
-        double dot = Math.max(-1.0, Math.min(1.0, look.dot(delta)));
-        return Math.toDegrees(Math.acos(dot));
-    }
-
-    private static float wrapDegrees(float angle) {
-        angle %= 360.0f;
-        if (angle >= 180.0f) angle -= 360.0f;
-        if (angle < -180.0f) angle += 360.0f;
-        return angle;
+        local.setYHeadRot(local.getYRot());
     }
 }
