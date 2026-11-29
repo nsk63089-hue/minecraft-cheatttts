@@ -18,7 +18,7 @@ public final class DiamondVisualsModule {
     }
 
     public static void tick(Minecraft client) {
-        if (!ModuleManager.isEnabled("diamond_visuals") || client.player == null || client.level == null || client.getSingleplayerServer() == null) {
+        if (!ModuleManager.isEnabled("diamond_visuals") || client.player == null || client.level == null) {
             ORES.clear();
             return;
         }
