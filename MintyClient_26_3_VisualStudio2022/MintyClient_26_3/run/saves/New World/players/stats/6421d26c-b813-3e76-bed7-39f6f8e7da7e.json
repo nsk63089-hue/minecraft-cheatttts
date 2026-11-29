@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "minecraft:used": {
+      "minecraft:diamond_ore": 1
+    },
+    "minecraft:custom": {
+      "minecraft:sprint_one_cm": 3902,
+      "minecraft:time_since_rest": 4906,
+      "minecraft:walk_one_cm": 4077,
+      "minecraft:total_world_time": 5063,
+      "minecraft:leave_game": 1,
+      "minecraft:fly_one_cm": 1661,
+      "minecraft:crouch_one_cm": 198,
+      "minecraft:sneak_time": 22,
+      "minecraft:play_time": 4906,
+      "minecraft:jump": 13,
+      "minecraft:time_since_death": 4906
+    }
+  },
+  "DataVersion": 5023
+}
