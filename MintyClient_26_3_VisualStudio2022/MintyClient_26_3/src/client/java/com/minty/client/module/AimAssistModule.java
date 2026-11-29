@@ -2,11 +2,12 @@ package com.minty.client.module;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public final class AimAssistModule {
-    private static final double MAX_DISTANCE_SQR = 10000.0;
+    private static final double MAX_DISTANCE_SQR = 32.0 * 32.0;
     private static final float TURN_SPEED = 1.0f;
 
     private AimAssistModule() {
@@ -19,10 +20,12 @@ public final class AimAssistModule {
             return;
         }
 
-        Player target = client.level.players().stream()
-                .filter(player -> player != local && player.isAlive() && !player.isSpectator())
-                .filter(player -> local.distanceToSqr(player) <= MAX_DISTANCE_SQR)
-                .filter(local::hasLineOfSight)
+        Monster target = client.level.getEntitiesOfClass(
+                        Monster.class,
+                        local.getBoundingBox().inflate(32.0),
+                        entity -> entity.isAlive() && !entity.isRemoved() && local.hasLineOfSight(entity)
+                ).stream()
+                .filter(entity -> local.distanceToSqr(entity) <= MAX_DISTANCE_SQR)
                 .min((first, second) -> Double.compare(
                         local.distanceToSqr(first), local.distanceToSqr(second)))
                 .orElse(null);
