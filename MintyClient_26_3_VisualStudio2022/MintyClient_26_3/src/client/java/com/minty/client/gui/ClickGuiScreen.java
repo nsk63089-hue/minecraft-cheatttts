@@ -21,18 +21,18 @@ public final class ClickGuiScreen extends Screen {
         int buttonWidth = PANEL_WIDTH - 40;
 
         this.addRenderableWidget(Button.builder(
-                moduleLabel("Entity Visuals", "entity_visuals"),
+                moduleLabel("Head-Lock Aim", "aim_assist"),
                 button -> {
-                    ModuleManager.toggle("entity_visuals");
-                    button.setMessage(moduleLabel("Entity Visuals", "entity_visuals"));
+                    ModuleManager.toggle("aim_assist");
+                    button.setMessage(moduleLabel("Head-Lock Aim", "aim_assist"));
                 }
         ).bounds(buttonX, top + 48, buttonWidth, 22).build());
 
         this.addRenderableWidget(Button.builder(
-                moduleLabel("Diamond Visuals (single-player)", "diamond_visuals"),
+                moduleLabel("Diamond Visuals", "diamond_visuals"),
                 button -> {
                     ModuleManager.toggle("diamond_visuals");
-                    button.setMessage(moduleLabel("Diamond Visuals (single-player)", "diamond_visuals"));
+                    button.setMessage(moduleLabel("Diamond Visuals", "diamond_visuals"));
                 }
         ).bounds(buttonX, top + 78, buttonWidth, 22).build());
 
@@ -59,8 +59,8 @@ public final class ClickGuiScreen extends Screen {
         int top = (this.height - 190) / 2;
 
         graphics.text(this.font, "MINTYCLIENT", left + 20, top + 17, 0xFFB995FF, true);
-        graphics.text(this.font, "fabric 26.3 | clickgui foundation", left + 20, top + 32, 0xFFB8B8C8, false);
-        graphics.text(this.font, "visual module toggles are scaffolding", left + 20, top + 174, 0xFF9999A8, false);
+        graphics.text(this.font, "fabric 26.3 | client modules", left + 20, top + 32, 0xFFB8B8C8, false);
+        graphics.text(this.font, "aim: hold use button to lock target", left + 20, top + 174, 0xFF9999A8, false);
     }
 
     @Override
